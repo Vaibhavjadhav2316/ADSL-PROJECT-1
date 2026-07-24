@@ -3,35 +3,6 @@ import java.util.*;
 
 public class Hospital {
 
-    public void addPatient() throws Exception {
-        Scanner sc = new Scanner(System.in);
-
-        int p_id, d_id, age;
-        String disease, name;
-
-        System.out.println("Enter patient id, Doctor Id, Name, Disease and Age:");
-
-        p_id = sc.nextInt();
-        d_id = sc.nextInt();
-        name = sc.next();
-        disease = sc.next();
-        age = sc.nextInt();
-
-        String sql = "Insert into patients values(?,?,?,?,?)";
-
-        try (Connection con = dbconnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql)) {
-
-            ps.setInt(1, p_id);
-            ps.setInt(2, d_id);
-            ps.setString(3, name);
-            ps.setString(4, disease);
-            ps.setInt(5, age);
-
-            ps.executeUpdate();
-        }
-        sc.close();
-    }
 
     public void merge(Vector<Integer> arr, int low, int mid, int high) {
         Vector<Integer> temp = new Vector<>();
@@ -118,8 +89,12 @@ public void addPatient(Scanner sc) throws Exception {
     }
 }
 
+
+
+
 public void searchPatient(Scanner sc) throws Exception {
     Vector<Integer> ids = new Vector<>();
+    
     String sql = "Select p_id from patients";
 
     try (Connection con = dbconnection.getConnection();
